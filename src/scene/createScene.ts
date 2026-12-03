@@ -42,7 +42,7 @@ export function createScene(engine: Engine, canvas: HTMLCanvasElement) {
   shadows.usePercentageCloserFiltering=true;shadows.bias=0.003;shadows.normalBias=0.025;shadows.setDarkness(0.3);
   // A fixed frustum covers the whole island, so no shadow boundary cuts the sand.
   sun.autoUpdateExtends = false;
-  sun.orthoLeft = -140; sun.orthoRight = 140; sun.orthoTop = 140; sun.orthoBottom = -140;
+  sun.orthoLeft = -168; sun.orthoRight = 168; sun.orthoTop = 168; sun.orthoBottom = -168;
   // The depth range must span the whole diorama too, otherwise the map ends
   // inside the beach and leaves a visible crease across the sand.
   sun.autoCalcShadowZBounds = false;
@@ -52,8 +52,8 @@ export function createScene(engine: Engine, canvas: HTMLCanvasElement) {
   // horizon and reads as if it is revealed as the camera moves.
   scene.fogMode = Scene.FOGMODE_LINEAR;
   scene.fogColor = skyPalette.haze;
-  scene.fogStart = camera.radius + 110;
-  scene.fogEnd = camera.radius + 430;
+  scene.fogStart = camera.radius + 77;
+  scene.fogEnd = camera.radius + 301;
   createSky(scene, sunDirection.scale(-1));
   const animateOcean = createOcean(scene);  createIsland(scene, shadows);
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -62,8 +62,8 @@ export function createScene(engine: Engine, canvas: HTMLCanvasElement) {
     if (!reducedMotion.matches) time += Math.min(engine.getDeltaTime(), 50) / 1000;
     // The haze follows the camera, so the visible patch of water always ends
     // in fog rather than in a line on the water.
-    scene.fogStart = camera.radius + 110;
-    scene.fogEnd = camera.radius + 430;
+    scene.fogStart = camera.radius + 77;
+    scene.fogEnd = camera.radius + 301;
 
     animateOcean(time);
 

@@ -5,8 +5,8 @@
 // Island placement and proportions, in world units.
 export const islandCenterX = 0;
 export const islandCenterZ = 0;
-export const islandRadiusX = 96;
-export const islandRadiusZ = 75;
+export const islandRadiusX = 115.2;
+export const islandRadiusZ = 90;
 
 // How many world units one unit of the normalised shape represents.
 export const shoreScale = 90;

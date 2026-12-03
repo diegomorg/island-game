@@ -13,11 +13,11 @@ import { seededRandom } from '../../shared/random';
 import { radialDisc } from '../../shared/mesh';
 
 // A radial grid keeps the detail around the island and stretches it towards the
-// horizon, so the sea floor can reach far away without wasting triangles.
+// haze, so the sea floor covers the water without wasting triangles.
 const rings = 160;
 const sectors = 220;
 const innerRadius = 2.4;
-const outerRadius = 440;
+const outerRadius = 308;
 
 export function createIsland(scene: Scene, shadows: ShadowGenerator) {
   const random = seededRandom(741);

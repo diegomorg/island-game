@@ -6,12 +6,12 @@ import { createCausticsTexture } from './caustics';
 import { beachProfileShader, shoreDistanceShader } from '../terrain/shape';
 import { radialDisc } from '../../shared/mesh';
 
-// The water is one continuous sheet around the island. It reaches far enough
-// to meet the horizon, and the sea floor underneath comes from the terrain.
+// The water is one continuous sheet around the island. Its outer edge fades
+// into haze, and the sea floor underneath comes from the terrain.
 const rings = 140;
 const sectors = 220;
 const innerRadius = 2.4;
-const outerRadius = 420;
+const outerRadius = 294;
 
 const waveFunctions = `
 vec3 waveSurface(vec2 p, float time) {
