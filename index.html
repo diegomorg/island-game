@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#123e42" />
+    <title>Island Game · Protótipo</title>
+  </head>
+  <body>
+    <main>
+      <canvas id="scene" tabindex="0" aria-label="Cena 3D de teste. Arraste para girar a câmera e use a roda do mouse para aproximar."></canvas>
+      <header class="panel heading">
+        <span class="eyebrow">ISLAND GAME / 001</span>
+        <h1>Um começo na ilha.</h1>
+        <p>Areia ao sol. Rochas à beira-mar. Um mar para explorar.</p>
+      </header>
+      <footer class="panel controls">
+        <p>Arraste para girar · Role ou pince para aproximar</p>
+        <button id="reset-camera" type="button">Restaurar câmera</button>
+      </footer>
+      <p id="status" class="status" role="status">Preparando a cena…</p>
+    </main>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
