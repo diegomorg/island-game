@@ -15,7 +15,7 @@ TypeScript, Vite, and Babylon.js with WebGL 2 rendering. The environment will be
 
 ## Status
 
-The visual prototype shows an island diorama with a faceted rock mountain, a palm grove, transparent water, low-poly clouds, framed by a gradient sky with a hazy horizon. Gameplay and streamed world generation are not implemented yet.
+The visual prototype shows a single large island in a bounded patch of water: an organic coastline, palms and rocks scattered across the sand, low hills inland, and water that fades into haze under a gradient sky. Gameplay and streamed world generation are not implemented yet.
 
 ## Development
 
