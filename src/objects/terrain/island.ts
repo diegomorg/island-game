@@ -60,16 +60,14 @@ export function createIsland(scene: Scene, shadows: ShadowGenerator) {
   }
   context.putImageData(pixels, 0, 0);
   sandTexture.update();
-  // Dynamic textures clamp by default, which stretches every tile edge into a
-  // visible grid across the beach. The sand repeats, so it must wrap.
+  // The sand tile wraps seamlessly across the beach and sea floor.
   sandTexture.wrapU = sandTexture.wrapV = Texture.WRAP_ADDRESSMODE;
   sandTexture.anisotropicFilteringLevel = 16;
   sandMaterial.diffuseTexture = sandTexture;
   sandMaterial.specularColor = Color3.Black();
 
   const disc = radialDisc(rings, sectors, innerRadius, outerRadius, islandHeight, islandCenterX, islandCenterZ);
-  const points = disc.points;
-  const triangles = disc.triangles;
+  const { points, triangles } = disc;
 
   const terrain = new Mesh('island-seabed', scene);
   const data = new VertexData();

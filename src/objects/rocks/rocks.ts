@@ -5,6 +5,7 @@ import '@babylonjs/core/Meshes/instancedMesh';
 import type { ShadowGenerator } from '@babylonjs/core/Lights/Shadows/shadowGenerator';
 import type { Scene } from '@babylonjs/core/scene';
 import { facetedMesh } from '../../shared/mesh';
+import { seededRandom } from '../../shared/random';
 import { islandHeight, islandPoint } from '../terrain/shape';
 
 export function createCoastalRocks(scene: Scene, shadows: ShadowGenerator, random: () => number) {
@@ -125,5 +126,28 @@ export function createCoastalRocks(scene: Scene, shadows: ShadowGenerator, rando
     rock.receiveShadows = true;
     shadows.addShadowCaster(rock);
   });
+
+  // One oversized instance of the existing crag, with detached angular pieces.
+  // Each fragment has its own salt; this group never consumes the coast RNG.
+  const weatheredCluster = [
+    [-33, 12, 19, 26, 17, 0.6, 48101],
+    [-16, 8, 6, 7, 5, 1.2, 48217],
+    [-22, -2, 4.8, 4, 4.2, 2.1, 48331],
+    [-44, -2, 5, 5.4, 4.5, 0.3, 48449],
+    [-48, 22, 4, 3, 3.2, 1.8, 48563],
+    [-31, 29, 6, 4.2, 4.5, 2.7, 48677],
+    [-13, 15, 2.3, 1.9, 2.1, 0.7, 48781],
+    [-20, -6, 1.8, 1.3, 1.5, 2.4, 48893],
+  ];
+  for (const [x, z, width, height, depth, rotation, salt] of weatheredCluster) {
+    const detail = seededRandom(salt);
+    const source = sources[Math.floor(detail() * sources.length)];
+    const rock = source.createInstance(`weathered-dune-rock-${salt}`);
+    rock.position.set(x, islandHeight(x, z) - 0.15, z);
+    rock.scaling.set(width, height, depth);
+    rock.rotation.y = rotation + (detail() - 0.5) * 0.12;
+    rock.receiveShadows = true;
+    shadows.addShadowCaster(rock);
+  }
 
 }

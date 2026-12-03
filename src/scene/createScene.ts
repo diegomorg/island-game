@@ -9,7 +9,6 @@ import { Vector3 } from '@babylonjs/core/Maths/math.vector';
 import { Scene } from '@babylonjs/core/scene';
 import { createIsland } from '../objects/terrain/island';
 import { createOcean } from '../objects/water/ocean';
-import { createClouds } from '../objects/sky/clouds';
 import { createSky, skyPalette } from '../objects/sky/sky';
 
 export function createScene(engine: Engine, canvas: HTMLCanvasElement) {
@@ -57,7 +56,6 @@ export function createScene(engine: Engine, canvas: HTMLCanvasElement) {
   scene.fogEnd = camera.radius + 430;
   createSky(scene, sunDirection.scale(-1));
   const animateOcean = createOcean(scene);  createIsland(scene, shadows);
-  const animateClouds = createClouds(scene);
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   let time = 0;
   scene.onBeforeRenderObservable.add(() => {
@@ -69,7 +67,6 @@ export function createScene(engine: Engine, canvas: HTMLCanvasElement) {
 
     animateOcean(time);
 
-    animateClouds(time);
   });
 
   return { scene, resetCamera: () => camera.restoreState() };
