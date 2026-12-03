@@ -26,7 +26,7 @@ pnpm install --frozen-lockfile
 pnpm run dev
 ```
 
-Open the local URL printed by Vite. Drag to orbit, scroll or pinch to zoom, and use **Restaurar câmera** to return to the initial view. The prototype requires WebGL 2.
+Open the local URL printed by Vite. Drag with the left mouse button to move the scene, drag with the right button to orbit, scroll or pinch to zoom, and use **Restaurar câmera** to return to the initial view. The prototype requires WebGL 2.
 
 ```sh
 pnpm run typecheck  # Check TypeScript

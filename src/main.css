@@ -8,7 +8,8 @@
 * { box-sizing: border-box; }
 body { margin: 0; }
 main { position: relative; height: 100svh; min-height: 320px; }
-#scene { display: block; width: 100%; height: 100%; touch-action: none; }
+#scene { display: block; width: 100%; height: 100%; touch-action: none; cursor: grab; }
+#scene:active { cursor: grabbing; }
 #scene:focus-visible { outline: 2px solid #f3d490; outline-offset: -4px; }
 .panel { position: absolute; left: 24px; right: 24px; pointer-events: none; }
 .heading { top: 28px; text-shadow: 0 2px 15px #123e42; }

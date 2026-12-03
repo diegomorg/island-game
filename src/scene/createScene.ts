@@ -7,6 +7,7 @@ import { HemisphericLight } from '@babylonjs/core/Lights/hemisphericLight';
 import { Color3, Color4 } from '@babylonjs/core/Maths/math.color';
 import { Vector3 } from '@babylonjs/core/Maths/math.vector';
 import { Scene } from '@babylonjs/core/scene';
+import { enableSceneDrag } from './sceneDrag';
 import { createIsland } from '../objects/terrain/island';
 import { createOcean } from '../objects/water/ocean';
 import { createSky, skyPalette } from '../objects/sky/sky';
@@ -26,8 +27,12 @@ export function createScene(engine: Engine, canvas: HTMLCanvasElement) {
   // The open ocean reaches far past the island, so the view needs a deep range.
   camera.minZ = 1;
   camera.maxZ = 2600;
-  camera.attachControl(canvas, true);
+  // Left drag moves the scene; right drag keeps orbit rotation available.
+  camera.attachControl(false, false, 0);
+  const rotateInput = camera.movement.input.getEntry('pointer', 'rotate');
+  if (rotateInput) rotateInput.button = 2;
   camera.storeState();
+  const stopSceneDrag = enableSceneDrag(scene, camera, canvas);
 
   const ambient = new HemisphericLight('sky', new Vector3(0, 1, 0), scene);
   ambient.intensity = 0.6;
@@ -69,5 +74,8 @@ export function createScene(engine: Engine, canvas: HTMLCanvasElement) {
 
   });
 
-  return { scene, resetCamera: () => camera.restoreState() };
+  return { scene, resetCamera: () => {
+    stopSceneDrag();
+    camera.restoreState();
+  } };
 }
