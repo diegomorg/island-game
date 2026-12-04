@@ -15,7 +15,7 @@ import { createSky, skyPalette } from '../objects/sky/sky';
 
 import { createMinimap } from '../ui/minimap';
 
-export function createScene(engine: Engine, canvas: HTMLCanvasElement, minimap: HTMLElement) {
+export async function createScene(engine: Engine, canvas: HTMLCanvasElement, minimap: HTMLElement) {
   const scene = new Scene(engine);
   scene.clearColor = Color4.FromHexString('#d5e6eaff');
 
@@ -65,7 +65,7 @@ export function createScene(engine: Engine, canvas: HTMLCanvasElement, minimap: 
   createSky(scene, sunDirection.scale(-1));
   const animateOcean = createOcean(scene);  createIsland(scene, shadows);
   const characterPosition = new Vector3(16, islandHeight(16, -38), -38);
-  const updateCastaway = createCastaway(scene, shadows, canvas, characterPosition);
+  const updateCastaway = await createCastaway(scene, shadows, canvas, characterPosition);
   const updateMinimap = createMinimap(minimap);
   const focusCharacter = () => {
     camera.inertialAlphaOffset = camera.inertialBetaOffset = camera.inertialRadiusOffset = 0;

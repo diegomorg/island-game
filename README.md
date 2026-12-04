@@ -15,7 +15,7 @@ TypeScript, Vite, and Babylon.js with WebGL 2 rendering. The environment will be
 
 ## Status
 
-The visual prototype shows a single large island in a bounded patch of water: an organic coastline, palms and rocks scattered across the sand, low hills inland, and water that fades into haze under a gradient sky. A procedural castaway can walk around the island; survival gameplay and streamed world generation are not implemented yet.
+The visual prototype shows a single large island in a bounded patch of water: an organic coastline, palms and rocks scattered across the sand, low hills inland, and water that fades into haze under a gradient sky. An animated GLB castaway can walk around the island; survival gameplay and streamed world generation are not implemented yet.
 
 ## Development
 

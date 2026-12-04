@@ -27,7 +27,7 @@ Rules to follow when changing the project. Each one protects a property that is 
 
 ### Generation
 
-6. Everything is generated at runtime from code. Do not add external 3D model files.
+6. Generate the environment at runtime from code. The player character is the exception: load the optimized, skinned GLB from `src/characters/castaway.glb`, with its vertex colors and Idle, Walk, Jump, and Land clips. Keep movement and collisions in the character controller; animations run in place.
 7. Generation is deterministic: the same seed and salt must recreate the same result. Give every generated object an explicit stable salt; never derive identity from array order.
 8. Reuse base geometry through instances. Vary scale, rotation, and tint instead of authoring new meshes.
 9. Prefer material and vertex colors for the look. Procedural textures stay small, and any texture that repeats must tile seamlessly.
@@ -72,7 +72,7 @@ Rules to follow when changing the project. Each one protects a property that is 
 
 - Web Workers for generation calculations if measurements reveal main-thread stalls.
 - A physics library if gameplay requires more than simple movement and collisions.
-- External GLB/glTF models, especially for animated characters, if needed.
+- External GLB/glTF models for objects beyond the player character.
 - Backend and multiplayer, for which requirements have not yet been defined.
 
 ## Open Implementation Choices
