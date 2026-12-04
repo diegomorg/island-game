@@ -15,7 +15,7 @@ TypeScript, Vite, and Babylon.js with WebGL 2 rendering. The environment will be
 
 ## Status
 
-The visual prototype shows a single large island in a bounded patch of water: an organic coastline, palms and rocks scattered across the sand, low hills inland, and water that fades into haze under a gradient sky. Gameplay and streamed world generation are not implemented yet.
+The visual prototype shows a single large island in a bounded patch of water: an organic coastline, palms and rocks scattered across the sand, low hills inland, and water that fades into haze under a gradient sky. A procedural castaway can walk around the island; survival gameplay and streamed world generation are not implemented yet.
 
 ## Development
 
@@ -26,7 +26,7 @@ pnpm install --frozen-lockfile
 pnpm run dev
 ```
 
-Open the local URL printed by Vite. Drag with the left mouse button to move the scene, drag with the right button to orbit, scroll or pinch to zoom, and use **Restaurar câmera** to return to the initial view. The prototype requires WebGL 2.
+Open the local URL printed by Vite. The camera starts near the castaway. Use WASD or the arrow keys with the scene focused to walk and Space to jump; **Ver personagem** focuses the character again. Drag with the right mouse button to orbit around the character, scroll or pinch to zoom, and use **Restaurar câmera** to return to the initial view. The prototype requires WebGL 2.
 
 ```sh
 pnpm run typecheck  # Check TypeScript

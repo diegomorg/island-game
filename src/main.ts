@@ -4,6 +4,7 @@ import './main.css';
 
 const canvas = document.querySelector<HTMLCanvasElement>('#scene')!;
 const status = document.querySelector<HTMLParagraphElement>('#status')!;
+const focusButton = document.querySelector<HTMLButtonElement>('#focus-character')!;
 const resetButton = document.querySelector<HTMLButtonElement>('#reset-camera')!;
 
 let engine: Engine | undefined;
@@ -15,12 +16,13 @@ try {
     throw new Error('WebGL 2 is required');
   }
 
-  const { scene, resetCamera } = createScene(engine, canvas);
+  const { scene, resetCamera, focusCharacter } = createScene(engine, canvas);
   const resize = () => engine?.resize();
   const observer = new ResizeObserver(resize);
   observer.observe(canvas);
   window.addEventListener('resize', resize);
   resetButton.addEventListener('click', resetCamera);
+  focusButton.addEventListener('click', focusCharacter);
 
   engine.runRenderLoop(() => scene.render());
   status.hidden = true;
@@ -29,12 +31,14 @@ try {
     observer.disconnect();
     window.removeEventListener('resize', resize);
     resetButton.removeEventListener('click', resetCamera);
+    focusButton.removeEventListener('click', focusCharacter);
     scene.dispose();
   };
 } catch (error) {
   engine?.dispose();
   status.textContent = 'Não foi possível iniciar a cena. Verifique se o navegador tem WebGL 2 e aceleração gráfica habilitados.';
   resetButton.disabled = true;
+  focusButton.disabled = true;
   console.error('Scene initialization failed:', error);
 }
 

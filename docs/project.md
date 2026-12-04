@@ -23,7 +23,7 @@ The first playable scope has not been agreed yet. Before implementation, choose 
 
 The project is in visual design exploration. The prototype presents a stylized low-poly island diorama with an orbit camera. Individual elements and their appearance are provisional; the code reflects the current experiment rather than an agreed visual specification.
 
-There is no player, survival loop, inventory, streamed world generation, or persistence yet. Consolidate visual requirements once the design stabilizes; routine aesthetic adjustments do not need to be recorded here.
+A simple procedural castaway supports keyboard walking relative to the camera and jumping, with idle and walking animation. The prototype keeps the character on land and uses basic obstacle bounds for rocks and trunks. This is a movement and visual prototype, with no survival loop, inventory, streamed world generation, or persistence yet. Consolidate visual requirements once the design stabilizes; routine aesthetic adjustments do not need to be recorded here.
 
 ## Open Product Decisions
 

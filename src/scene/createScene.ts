@@ -7,7 +7,8 @@ import { HemisphericLight } from '@babylonjs/core/Lights/hemisphericLight';
 import { Color3, Color4 } from '@babylonjs/core/Maths/math.color';
 import { Vector3 } from '@babylonjs/core/Maths/math.vector';
 import { Scene } from '@babylonjs/core/scene';
-import { enableSceneDrag } from './sceneDrag';
+import { createCastaway } from '../objects/character/castaway';
+import { islandHeight } from '../objects/terrain/shape';
 import { createIsland } from '../objects/terrain/island';
 import { createOcean } from '../objects/water/ocean';
 import { createSky, skyPalette } from '../objects/sky/sky';
@@ -17,7 +18,7 @@ export function createScene(engine: Engine, canvas: HTMLCanvasElement) {
   scene.clearColor = Color4.FromHexString('#d5e6eaff');
 
   const camera = new ArcRotateCamera('orbit', -Math.PI / 2.6, Math.PI / 2.62, 365, new Vector3(0, 4, 0), scene);
-  camera.lowerRadiusLimit = 150;
+  camera.lowerRadiusLimit = 18;
   camera.upperRadiusLimit = 460;
   camera.lowerBetaLimit = 0.15;
   camera.upperBetaLimit = Math.PI / 2 - 0.08;
@@ -27,12 +28,12 @@ export function createScene(engine: Engine, canvas: HTMLCanvasElement) {
   // The open ocean reaches far past the island, so the view needs a deep range.
   camera.minZ = 1;
   camera.maxZ = 2600;
-  // Left drag moves the scene; right drag keeps orbit rotation available.
+  // Orbit around the character with the right mouse button.
   camera.attachControl(false, false, 0);
+  camera.inputs.removeByType('ArcRotateCameraKeyboardMoveInput');
   const rotateInput = camera.movement.input.getEntry('pointer', 'rotate');
   if (rotateInput) rotateInput.button = 2;
   camera.storeState();
-  const stopSceneDrag = enableSceneDrag(scene, camera, canvas);
 
   const ambient = new HemisphericLight('sky', new Vector3(0, 1, 0), scene);
   ambient.intensity = 0.6;
@@ -61,10 +62,24 @@ export function createScene(engine: Engine, canvas: HTMLCanvasElement) {
   scene.fogEnd = camera.radius + 301;
   createSky(scene, sunDirection.scale(-1));
   const animateOcean = createOcean(scene);  createIsland(scene, shadows);
+  const characterPosition = new Vector3(16, islandHeight(16, -38), -38);
+  const updateCastaway = createCastaway(scene, shadows, canvas, characterPosition);
+  const focusCharacter = () => {
+    camera.inertialAlphaOffset = camera.inertialBetaOffset = camera.inertialRadiusOffset = 0;
+    camera.target.copyFrom(characterPosition);
+    camera.target.y += 2.6;
+    camera.radius = 28;
+    camera.beta = 1.12;
+    canvas.focus({ preventScroll: true });
+  };
+  focusCharacter();
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   let time = 0;
   scene.onBeforeRenderObservable.add(() => {
-    if (!reducedMotion.matches) time += Math.min(engine.getDeltaTime(), 50) / 1000;
+    const dt = Math.min(engine.getDeltaTime(), 50) / 1000;
+    if (!reducedMotion.matches) time += dt;
+    updateCastaway(dt, time, reducedMotion.matches);
+    camera.target.set(characterPosition.x, characterPosition.y + 2.6, characterPosition.z);
     // The haze follows the camera, so the visible patch of water always ends
     // in fog rather than in a line on the water.
     scene.fogStart = camera.radius + 77;
@@ -74,8 +89,9 @@ export function createScene(engine: Engine, canvas: HTMLCanvasElement) {
 
   });
 
-  return { scene, resetCamera: () => {
-    stopSceneDrag();
+  return { scene, focusCharacter, resetCamera: () => {
     camera.restoreState();
+    camera.target.set(characterPosition.x, characterPosition.y + 2.6, characterPosition.z);
+    canvas.focus({ preventScroll: true });
   } };
 }

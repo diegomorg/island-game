@@ -8,15 +8,18 @@
   </head>
   <body>
     <main>
-      <canvas id="scene" tabindex="0" aria-label="Cena 3D de teste. Arraste com o botão esquerdo para mover o cenário, com o direito para girar e use a roda do mouse para aproximar."></canvas>
+      <canvas id="scene" tabindex="0" aria-label="Ilha com náufrago jogável. Use WASD ou as setas para andar e espaço para pular. Arraste com o botão direito para girar a câmera e use a roda do mouse para aproximar."></canvas>
       <header class="panel heading">
         <span class="eyebrow">ISLAND GAME / 001</span>
         <h1>Um começo na ilha.</h1>
         <p>Areia ao sol. Rochas à beira-mar. Um mar para explorar.</p>
       </header>
       <footer class="panel controls">
-        <p>Arraste para mover · Botão direito para girar · Role ou pince para aproximar</p>
+        <p><strong>WASD / setas</strong> para andar · <strong>Espaço</strong> para pular<br />Botão direito para girar · Role para aproximar</p>
+        <div class="camera-actions">
+          <button id="focus-character" type="button">Ver personagem</button>
         <button id="reset-camera" type="button">Restaurar câmera</button>
+        </div>
       </footer>
       <p id="status" class="status" role="status">Preparando a cena…</p>
     </main>

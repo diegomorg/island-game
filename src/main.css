@@ -8,8 +8,7 @@
 * { box-sizing: border-box; }
 body { margin: 0; }
 main { position: relative; height: 100svh; min-height: 320px; }
-#scene { display: block; width: 100%; height: 100%; touch-action: none; cursor: grab; }
-#scene:active { cursor: grabbing; }
+#scene { display: block; width: 100%; height: 100%; touch-action: none; cursor: default; }
 #scene:focus-visible { outline: 2px solid #f3d490; outline-offset: -4px; }
 .panel { position: absolute; left: 24px; right: 24px; pointer-events: none; }
 .heading { top: 28px; text-shadow: 0 2px 15px #123e42; }
@@ -17,6 +16,7 @@ main { position: relative; height: 100svh; min-height: 320px; }
 h1 { margin: 8px 0; font-size: clamp(24px, 4vw, 38px); font-weight: 500; }
 p { margin: 0; font-size: 13px; line-height: 1.5; }
 .controls { bottom: 24px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.camera-actions { display: flex; gap: 8px; flex-wrap: wrap; }
 .controls p, .status { padding: 10px 14px; background: #123e42e6; border-radius: 8px; }
 button { pointer-events: auto; cursor: pointer; border: 1px solid #f6f3e855; border-radius: 8px; padding: 11px 16px; color: inherit; background: #123e42e6; font: inherit; font-size: 13px; }
 button:hover { background: #24575b; }
