@@ -16,7 +16,7 @@ try {
     throw new Error('WebGL 2 is required');
   }
 
-  const { scene, resetCamera, focusCharacter } = createScene(engine, canvas);
+  const { scene, resetCamera, focusCharacter } = createScene(engine, canvas, document.querySelector<HTMLElement>('#minimap')!);
   const resize = () => engine?.resize();
   const observer = new ResizeObserver(resize);
   observer.observe(canvas);

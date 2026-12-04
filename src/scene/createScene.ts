@@ -13,7 +13,9 @@ import { createIsland } from '../objects/terrain/island';
 import { createOcean } from '../objects/water/ocean';
 import { createSky, skyPalette } from '../objects/sky/sky';
 
-export function createScene(engine: Engine, canvas: HTMLCanvasElement) {
+import { createMinimap } from '../ui/minimap';
+
+export function createScene(engine: Engine, canvas: HTMLCanvasElement, minimap: HTMLElement) {
   const scene = new Scene(engine);
   scene.clearColor = Color4.FromHexString('#d5e6eaff');
 
@@ -64,6 +66,7 @@ export function createScene(engine: Engine, canvas: HTMLCanvasElement) {
   const animateOcean = createOcean(scene);  createIsland(scene, shadows);
   const characterPosition = new Vector3(16, islandHeight(16, -38), -38);
   const updateCastaway = createCastaway(scene, shadows, canvas, characterPosition);
+  const updateMinimap = createMinimap(minimap);
   const focusCharacter = () => {
     camera.inertialAlphaOffset = camera.inertialBetaOffset = camera.inertialRadiusOffset = 0;
     camera.target.copyFrom(characterPosition);
@@ -79,6 +82,7 @@ export function createScene(engine: Engine, canvas: HTMLCanvasElement) {
     const dt = Math.min(engine.getDeltaTime(), 50) / 1000;
     if (!reducedMotion.matches) time += dt;
     updateCastaway(dt, time, reducedMotion.matches);
+    updateMinimap(characterPosition.x, characterPosition.z);
     camera.target.set(characterPosition.x, characterPosition.y + 2.6, characterPosition.z);
     // The haze follows the camera, so the visible patch of water always ends
     // in fog rather than in a line on the water.

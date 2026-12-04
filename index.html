@@ -21,6 +21,11 @@
         <button id="reset-camera" type="button">Restaurar câmera</button>
         </div>
       </footer>
+      <aside id="minimap" role="img" aria-label="Minimapa da ilha com a posição do personagem. Norte para cima." hidden>
+        <canvas width="256" height="256" aria-hidden="true"></canvas>
+        <span class="map-north" aria-hidden="true">N</span>
+        <span class="map-marker" aria-hidden="true"></span>
+      </aside>
       <p id="status" class="status" role="status">Preparando a cena…</p>
     </main>
     <script type="module" src="/src/main.ts"></script>

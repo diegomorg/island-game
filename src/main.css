@@ -27,3 +27,24 @@ button:focus-visible { outline: 2px solid #f3d490; outline-offset: 3px; }
   .controls { align-items: flex-start; flex-direction: column; }
   .status { top: 135px; left: 24px; }
 }
+
+main { --map-size: clamp(100px, 15vmin, 168px); }
+#minimap {
+  position: absolute; right: 20px; bottom: 20px;
+  width: var(--map-size); aspect-ratio: 1; overflow: hidden;
+  border: 2px solid #e9ddbd; border-radius: 50%;
+  box-shadow: 0 2px 10px #123e4266; pointer-events: none;
+}
+#minimap canvas { display: block; width: 100%; height: 100%; }
+.map-north { position: absolute; top: 2%; left: 50%; translate: -50% 0; font: bold 10px system-ui; }
+.map-marker {
+  position: absolute; translate: -50% -50%; width: 9px; height: 9px;
+  background: #ae402a; border: 2px solid white; border-radius: 50%; box-shadow: 0 0 0 1px #482f25;
+}
+.controls { right: calc(var(--map-size) + 36px); }
+@media (max-width: 720px) {
+  .controls { left: 12px; bottom: 12px; flex-direction: column; align-items: flex-start; gap: 5px; right: calc(var(--map-size) + 20px); }
+  .controls p, .controls button { padding: 6px 8px; font-size: 11px; }
+  .camera-actions { gap: 4px; }
+  #minimap { right: 10px; bottom: 10px; }
+}
